@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>『会社の磨き上げ』実践ガイド：オフィス筋トレプログラム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Professional Blue & Neutral Gray -->
+    <!-- Application Structure Plan: This SPA is designed as a final, client-ready deliverable. The information architecture is task-oriented, presenting a complete guide for implementing an office workout program. It features a main section with interactive toggles to switch between Program A and Program B, making the core content easily digestible. This is followed by a comprehensive "Implementation Guide" section that logically answers the key questions (Why, When, Who, How) a business owner would have. This structure transforms our scattered conversation into a polished, persuasive, and practical tool for a consultant to use. -->
+    <!-- Visualization & Content Choices: 1. Program Details -> Goal: Inform/Organize -> Presentation: Interactive Tabs/Toggle for Program A/B -> Interaction: User clicks to switch between programs -> Justification: Prevents overwhelming the user with too much text at once and allows for easy comparison. Method: JS DOM manipulation. 2. Implementation Steps -> Goal: Guide/Organize -> Presentation: Accordion or structured list for FAQs (Why, When, How) -> Interaction: User can expand sections of interest -> Justification: Makes the detailed implementation plan scannable and easy to navigate based on the user's specific questions. Method: JS DOM manipulation. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f4f7f9;
+        }
+        .program-tab {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .program-tab.active {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .program-tab:not(.active) {
+            background-color: #e5e7eb;
+            color: #4b5563;
+        }
+        .program-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .program-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .step-card {
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-8 max-w-5xl">
+        <header class="text-center mb-12">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">『会社の磨き上げ』実践ガイド</h1>
+            <p class="mt-3 text-lg text-gray-600">オフィスで始める、10分間のリフレッシュ筋トレプログラム</p>
+        </header>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 sm:p-10 mb-12">
+            <h2 class="text-2xl font-bold text-center mb-8">週替わりエクササイズプログラム</h2>
+            
+            <div class="flex justify-center mb-8 rounded-lg p-1 bg-gray-200 max-w-md mx-auto">
+                <button id="tab-a" class="program-tab active w-1/2 p-3 rounded-md font-bold text-center">プログラムA (月水金)</button>
+                <button id="tab-b" class="program-tab w-1/2 p-3 rounded-md font-bold text-center">プログラムB (火木)</button>
+            </div>
+
+            <!-- Program A Content -->
+            <div id="content-a" class="program-content active">
+                <div class="text-center mb-6">
+                    <h3 class="text-xl font-bold">プログラムA：全身の基礎筋力アップ</h3>
+                    <p class="text-gray-600">体の大きな筋肉をバランス良く刺激し、代謝の向上を目指します。</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold">1分: ウォームアップ</h4>
+                        <p class="text-sm text-gray-600 mt-2">肩回し・首・手首・足首のストレッチで体をほぐします。</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                        <h4 class="font-bold">8分: メインサーキット (2周)</h4>
+                        <ul class="text-sm text-gray-700 mt-2 space-y-1">
+                            <li>① チェア・スクワット (45秒)</li>
+                            <li>② ウォール・プッシュアップ (45秒)</li>
+                            <li>③ シーテッド・レッグレイズ (45秒)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold">1分: クールダウン</h4>
+                        <p class="text-sm text-gray-600 mt-2">太もも裏・胸・肩のストレッチで筋肉をリラックスさせます。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program B Content -->
+            <div id="content-b" class="program-content">
+                <div class="text-center mb-6">
+                    <h3 class="text-xl font-bold">プログラムB：姿勢改善＆体幹強化</h3>
+                    <p class="text-gray-600">デスクワークで凝り固まった体をほぐし、しなやかな体幹を目指します。</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold">1分: ウォームアップ</h4>
+                        <p class="text-sm text-gray-600 mt-2">肩回し・首・体側のストレッチで体を伸ばします。</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                        <h4 class="font-bold">8分: メインサーキット (2周)</h4>
+                        <ul class="text-sm text-gray-700 mt-2 space-y-1">
+                            <li>① リバース・ランジ (45秒)</li>
+                            <li>② スタンディングYTWレイズ (45秒)</li>
+                            <li>③ シーテッド・ツイスト (45秒)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold">1分: クールダウン</h4>
+                        <p class="text-sm text-gray-600 mt-2">お尻・背中のストレッチで筋肉をリラックスさせます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 sm:p-10">
+            <h2 class="text-2xl font-bold text-center mb-8">導入・運用ガイド</h2>
+            <div class="space-y-6 max-w-3xl mx-auto">
+                <div class="step-card bg-gray-50 p-5 rounded-lg">
+                    <h3 class="font-bold text-lg text-blue-800">Q1. なぜ、このプログラムをやるのですか？ (目的と効果)</h3>
+                    <p class="mt-2 text-gray-700">**目的**は、運動を飽きずに習慣化し、デスクワークによる心身の不調を総合的にケアすることです。これにより、社員の健康という無形の資産を磨き上げます。<br>**期待される効果**は、①肩こりや腰痛の軽減による**心身のリフレッシュ**、②午後の集中力向上による**生産性の向上**、③チームで取り組むことによる**組織の活性化**です。</p>
+                </div>
+                <div class="step-card bg-gray-50 p-5 rounded-lg">
+                    <h3 class="font-bold text-lg text-blue-800">Q2. いつ、誰が提案してやるのですか？ (実施時間と提案者)</h3>
+                    <p class="mt-2 text-gray-700">**最適な実施時間**は、昼食後で集中力が切れやすい**14時〜15時**です。**最も効果的な提案者**は、**経営者自身**です。経営者が「会社の価値を高める投資」としてトップダウンで推進することが、成功の鍵となります。もちろん、外部専門家や幹部社員からの提案も有効です。</p>
+                </div>
+                <div class="step-card bg-gray-50 p-5 rounded-lg">
+                    <h3 class="font-bold text-lg text-blue-800">Q3. 正しいやり方は、どう学ぶのですか？ (指導方法)</h3>
+                    <p class="mt-2 text-gray-700">**最も推奨する方法**は、**「初回のみプロのトレーナーを招き、正しいフォームを全員で学ぶ」**ことです。これにより、安全性が格段に向上します。日々の実践では、プロジェクターで**YouTubeのお手本動画**を流したり、社内の**「健康アンバサダー」**が中心となって進めるのが効果的です。</p>
+                </div>
+                <div class="step-card bg-gray-50 p-5 rounded-lg">
+                    <h3 class="font-bold text-lg text-blue-800">Q4. 成果は、どうやって測定するのですか？ (成果測定)</h3>
+                    <p class="mt-2 text-gray-700">成果は2つの側面から測定します。<br>1. **直接的な指標:** **参加率**や**継続率**を記録し、取り組みの浸透度を測ります。定期的なアンケートで**満足度**も数値化します。<br>2. **間接的な経営指標:** 長期的な視点で、**病欠率**や**時間外労働時間**の変化を比較し、経営への貢献度を客観的に示します。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tabA = document.getElementById('tab-a');
+        const tabB = document.getElementById('tab-b');
+        const contentA = document.getElementById('content-a');
+        const contentB = document.getElementById('content-b');
+
+        tabA.addEventListener('click', () => {
+            tabA.classList.add('active');
+            tabB.classList.remove('active');
+            contentA.classList.add('active');
+            contentB.classList.remove('active');
+        });
+
+        tabB.addEventListener('click', () => {
+            tabB.classList.add('active');
+            tabA.classList.remove('active');
+            contentB.classList.add('active');
+            contentA.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
